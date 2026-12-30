@@ -1,18 +1,21 @@
 class PortMonitor < Formula
   desc "Menu bar app that shows which dev servers are listening on your ports"
   homepage "https://github.com/AriaLian/port-monitor"
-  url "https://github.com/AriaLian/port-monitor/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "90b86c81784b530d3aa073846509cdf9807c9f1838cd5a159350397eee3f8956"
+  url "https://github.com/AriaLian/port-monitor/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "947e9c18bb59576aa749b0235b331796cd4df7d86dddb7969b4589ec405cc902"
   license "MIT"
 
   depends_on macos: :sonoma
 
   def install
     # SwiftPM's own sandbox cannot nest inside Homebrew's build sandbox.
-    system "swift", "build", "--disable-sandbox", "-c", "release"
+    args = ["--disable-sandbox", "-c", "release"]
+    system "swift", "build", *args
+    # The output folder differs between SwiftPM versions.
+    bin = Utils.safe_popen_read("swift", "build", *args, "--show-bin-path").chomp
 
     contents = prefix/"PortMonitor.app/Contents"
-    (contents/"MacOS").install ".build/release/PortMonitor"
+    (contents/"MacOS").install "#{bin}/PortMonitor"
     contents.install "Resources/Info.plist"
     (contents/"Resources/Icons").install Dir["Resources/Icons/*.svg"]
     (contents/"Resources").install "Resources/AppIcon.icns"
