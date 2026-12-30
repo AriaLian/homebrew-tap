@@ -24,7 +24,8 @@ class PortMonitor < Formula
 
   def caveats
     <<~EOS
-      Port Monitor is a menu bar app. To find it in Launchpad and Spotlight, link it into ~/Applications:
+      Port Monitor is a menu bar app. To find it in Launchpad and Spotlight, link it into ~/Applications
+      (if you installed it from a download before, quit it and delete that copy first):
         mkdir -p ~/Applications && ln -sfn #{opt_prefix}/PortMonitor.app ~/Applications/PortMonitor.app
 
       Then open it once; it starts at login from then on:
