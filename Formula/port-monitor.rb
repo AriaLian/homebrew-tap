@@ -1,8 +1,8 @@
 class PortMonitor < Formula
   desc "Menu bar app that shows which dev servers are listening on your ports"
   homepage "https://github.com/AriaLian/port-monitor"
-  url "https://github.com/AriaLian/port-monitor/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "31f02bf6b7961a2b76d37c8f50828a77732b1ba623edeb55708a1627682a42b8"
+  url "https://github.com/AriaLian/port-monitor/archive/refs/tags/v0.1.3.tar.gz"
+  sha256 "ffafc427ef7b34676e8aab6a7e28faf8a1923d4053509392e8c906be69ca2c74"
   license "MIT"
 
   depends_on macos: :sonoma
